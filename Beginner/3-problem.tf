@@ -3,7 +3,7 @@ resource "aws_instance" "ec2_output" {
   ami = "ami-02fffd5f990bcc920"
   instance_type = "t3.micro"
   tags = {
-    Name = server02
+    Name = "server02"
 
   }
   vpc_security_group_ids = [aws_security_group.ssh_access.id]
