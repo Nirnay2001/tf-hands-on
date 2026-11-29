@@ -20,5 +20,5 @@ resource "aws_security_group" "ssh_login" {
 }
 
 output "public_ip" {
-  value = aws_instance.create_ec2.public_ip
+  value = aws_instance.ec2_output.public_ip
 }
