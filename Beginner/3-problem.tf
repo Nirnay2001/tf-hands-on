@@ -18,3 +18,7 @@ resource "aws_security_group" "ssh_login" {
         cidr_blocks = [ "0.0.0.0/0" ]
     }
 }
+
+output "public_ip" {
+  value = aws_instance.create_ec2.public_ip
+}
