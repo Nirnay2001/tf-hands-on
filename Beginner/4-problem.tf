@@ -19,7 +19,7 @@ data "aws_ami" "amazon_linux" {
 }
 
 resource "aws_instance" "amazon_ec2" {
-  ami = data.aws_ami.amazon_linux.name
+  ami = data.aws_ami.amazon_linux.id
   instance_type = "t3.micro"
 
   tags = {
