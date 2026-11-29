@@ -1,8 +1,6 @@
 #Create a security group with SSH (22) and HTTP (80), and attach it to the EC2.
 
-provider "aws" {
-  region = "us-east-1"
-}
+
 
 resource "aws_instance" "ec2_ssh" {
   ami = "ami-02fffd5f990bcc920"
