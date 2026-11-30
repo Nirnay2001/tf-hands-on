@@ -27,3 +27,12 @@ variable "env" {
     error_message = "Invalid environment! Allowed values are dev, stage, or prod."
   }
 }
+
+variable "bucket_name"{
+  default= {
+        dev: "uwf-dev-v2",
+        uat: "uwf-uat-v2",
+        prod: "uwf-prod-v2",
+    }
+  
+}
