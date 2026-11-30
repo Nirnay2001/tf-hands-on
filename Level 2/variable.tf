@@ -7,7 +7,7 @@ variable "ubuntu_ami" {
 }
 
 variable "instence_type" {
-  #default = "t3.micro"
+  default = "t3.micro"
   type = string
 }
 
@@ -17,4 +17,13 @@ variable "ec2_ssh_port" {
 
 variable "protocol" {
   default = "tcp"
+}
+
+variable "env" {
+  type = string
+
+  validation {
+    condition = contains(["dev","uat","prod"],var.env)
+    error_message = "Invalid environment! Allowed values are dev, stage, or prod."
+  }
 }
