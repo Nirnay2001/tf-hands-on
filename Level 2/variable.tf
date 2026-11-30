@@ -7,7 +7,8 @@ variable "ubuntu_ami" {
 }
 
 variable "instence_type" {
-  default = "t3.micro"
+  #default = "t3.micro"
+  type = string
 }
 
 variable "ec2_ssh_port" {
