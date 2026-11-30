@@ -31,7 +31,6 @@ variable "env" {
 variable "bucket_name"{
   default= {
         dev: "uwf-dev-v2",
-        uat: "uwf-uat-v2",
         prod: "uwf-prod-v2",
     }
   
