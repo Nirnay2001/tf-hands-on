@@ -1,23 +1,37 @@
 resource "aws_route_table" "route_table" {
   vpc_id = aws_vpc.vpc.id
 
-  # since this is exactly the route AWS will create, the route will be adopted
   route {
-    cidr_block = "10.0.21.0/24"
-    gateway_id = "local"
-  }
-  route {
-    cidr_block = "10.0.31.0/24"
-    gateway_id = "local"
-  }
-  route {
-    cidr_block = "10.0.16.0/24"
+    cidr_block = "0.0.0.0/0"
     gateway_id = aws_internet_gateway.gw.id
   }
-  route {
-    cidr_block = "10.0.1.0/24"
-    gateway_id = aws_internet_gateway.gw.id
-  }
+}
 
-  depends_on = [ aws_subnet.private_subnet-1, aws_subnet.private_subnet-2, aws_subnet.public_subnet-1, aws_subnet.public_subnet-2 ]
+resource "aws_route_table_association" "public_subnet_1" {
+  subnet_id      = aws_subnet.public_subnet-1.id
+  route_table_id = aws_route_table.route_table.id
+}
+
+resource "aws_route_table_association" "public_subnet_2" {
+  subnet_id      = aws_subnet.public_subnet-2.id
+  route_table_id = aws_route_table.route_table.id
+}
+
+resource "aws_route_table" "private_route_table" {
+  vpc_id = aws_vpc.vpc.id
+
+  route {
+    cidr_block     = "0.0.0.0/0"
+    nat_gateway_id = aws_nat_gateway.nat_gate.id
+  }
+}
+
+resource "aws_route_table_association" "private_subnet_1" {
+  subnet_id      = aws_subnet.private_subnet-1.id
+  route_table_id = aws_route_table.private_route_table.id
+}
+
+resource "aws_route_table_association" "private_subnet_2" {
+  subnet_id      = aws_subnet.private_subnet-2.id
+  route_table_id = aws_route_table.private_route_table.id
 }
