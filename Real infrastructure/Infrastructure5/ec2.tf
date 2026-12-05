@@ -1,0 +1,65 @@
+provider "aws" {
+  region = local.region
+}
+
+resource "aws_instance" "bastion_ec2" {
+  ami = local.ami
+  instance_type = local.instance_type
+  subnet_id = aws_subnet.public_subnet.id
+  key_name = var.key_name
+  tags = {
+    Name = "${local.env}-bastion"
+  }
+  vpc_security_group_ids = [ aws_security_group.bastion_ssh.id ]
+
+}
+
+resource "aws_instance" "private_ec2" {
+  ami = local.ami
+  instance_type = local.instance_type
+  subnet_id = aws_subnet.private_subnet.id
+  tags = {
+    Name = "${local.env}-private"
+  }
+  vpc_security_group_ids = [ aws_security_group.private_ssh.id ]
+}
+
+resource "aws_security_group" "bastion_ssh" {
+  name = "bastion_ssh"
+  ingress {
+    from_port = 22
+    to_port = 22
+    protocol = "tcp"
+    cidr_blocks = [var.cidr_block]
+  }
+  egress {
+    from_port = 0
+    to_port = 0
+    protocol = "tcp"
+    cidr_blocks = [ "-1" ]
+  }
+  tags = {
+    Name = "${local.env}-sw"
+  }
+}
+
+resource "aws_security_group" "private_ssh" {
+  name = "private_ssh"
+  ingress {
+    from_port = 22
+    to_port = 22
+    protocol = "tcp"
+    security_groups = [ aws_security_group.bastion_ssh.id ]
+  }
+
+  egress {
+    from_port = "0"
+    to_port = "0"
+    protocol = "tcp"
+    cidr_blocks = ["-1"]
+  }
+
+  tags = {
+    Name = "${local.env}-sg"
+  }
+}
