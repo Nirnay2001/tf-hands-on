@@ -29,7 +29,7 @@ resource "aws_route" "private_nat_access" {
 }
 
 resource "aws_route_table_association" "table_private_subnet_1" {
-  subnet_id = aws_subnet.private_subnet_1
+  subnet_id = aws_subnet.private_subnet_1.id
   route_table_id = aws_route_table.private_subnet_table.id
 }
 
