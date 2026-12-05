@@ -11,6 +11,8 @@ resource "aws_instance" "bastion_ec2" {
     Name = "${local.env}-bastion"
   }
   vpc_security_group_ids = [ aws_security_group.bastion_ssh.id ]
+  
+  depends_on = [ aws_security_group.bastion_ssh ]
 
 }
 
@@ -22,6 +24,8 @@ resource "aws_instance" "private_ec2" {
     Name = "${local.env}-private"
   }
   vpc_security_group_ids = [ aws_security_group.private_ssh.id ]
+
+  depends_on = [ aws_security_group.private_ssh ]
 }
 
 resource "aws_security_group" "bastion_ssh" {

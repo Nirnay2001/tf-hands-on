@@ -7,6 +7,7 @@ resource "aws_subnet" "public_subnet" {
     tags = {
       Name = "${local.env}-subnet-public"
     }
+    depends_on = [ aws_vpc.vpc ]
 }
 
 resource "aws_subnet" "private_subnet" {
@@ -17,4 +18,5 @@ resource "aws_subnet" "private_subnet" {
   tags = {
     Name = "${local.env}-subnet-private"
   }
+  depends_on = [ aws_vpc.vpc ]
 }
