@@ -30,6 +30,7 @@ resource "aws_instance" "private_ec2" {
 
 resource "aws_security_group" "bastion_ssh" {
   name = "bastion_ssh"
+  vpc_id = aws_vpc.vpc.id
   ingress {
     from_port = 22
     to_port = 22
@@ -49,6 +50,7 @@ resource "aws_security_group" "bastion_ssh" {
 
 resource "aws_security_group" "private_ssh" {
   name = "private_ssh"
+  vpc_id = aws_vpc.vpc.id
   ingress {
     from_port = 22
     to_port = 22
