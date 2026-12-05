@@ -23,7 +23,7 @@ resource "aws_route_table" "private_subnet_table" {
 }
 
 resource "aws_route" "private_nat_access" {
-  route_table_id = aws_route_table.route_table
+  route_table_id = aws_route_table.route_table.id
   destination_cidr_block = "0.0.0.0/0"
   nat_gateway_id = aws_nat_gateway.nat.id
 }
