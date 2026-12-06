@@ -7,6 +7,15 @@ resource "tls_private_key" "ec2" {
   rsa_bits  = 4096
 }
 
+resource "aws_eip" "eip_ec2" {
+  domain = "vpc"
+  instance = aws_instance.ec2_create
+  tags = {
+    Name = "ec2-eip"
+  }
+  depends_on = [ aws_instance.ec2_create ]
+}
+
 resource "aws_key_pair" "ec2" {
   key_name   = "${local.env}-ec2-key"
   public_key = tls_private_key.ec2.public_key_openssh
@@ -45,4 +54,8 @@ resource "aws_security_group" "ssh_login" {
     protocol    = "-1"
     cidr_blocks = ["0.0.0.0/0"]
   }
+}
+
+output "eip_value" {
+  value = aws_eip.eip_ec2.public_ip
 }
