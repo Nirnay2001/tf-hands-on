@@ -9,7 +9,7 @@ resource "tls_private_key" "ec2" {
 
 resource "aws_eip" "eip_ec2" {
   domain = "vpc"
-  instance = aws_instance.ec2_create
+  instance = aws_instance.ec2_create.id
   tags = {
     Name = "ec2-eip"
   }
